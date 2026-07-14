@@ -1,0 +1,17 @@
+# Docker-compose file for Homebridge (based on blog post)
+# Extracted from: https://genbyte.blogspot.com/2025/10/homebridge-y-docker-convierte-todos-tus.html
+version: '3.8'
+services:
+  homebridge:
+    image: homebridge/homebridge:latest
+    container_name: homebridge
+    restart: unless-stopped
+    ports:
+      - "8581:8581"
+    volumes:
+      - ./homebridge:/homebridge
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      - TZ=Europe/Madrid
+      - PGID=1000
+      - PUID=1000
